@@ -24,9 +24,9 @@ export class UsersController {
 
     // CREATE USER
     @Post()
-    async create(@Body('user') user: User): Promise<User>{
- return await this.userService.create(user); 
-    }
+     async create(@Body('user') user: User): Promise<User>{
+  return await this.userService.create(user); 
+     }
 
     // UPDATE USER
     @Put('id')
@@ -36,7 +36,7 @@ return await this.userService.update(id, user)
 
     // DELETE USER
     @Delete('id')
-    async delete(@Param('id') id: number): Promise<void>{
+            async delete(@Param('id') id: number): Promise<void>{
     return await this.userService.delete(id)
     }
 }

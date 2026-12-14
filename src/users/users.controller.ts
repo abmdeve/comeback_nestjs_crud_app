@@ -5,4 +5,38 @@ import { User} from './user.entity.js'
 @Controller('users')
 export class UsersController {
     constructor(private readonly userService: UsersService){}
+
+    // GET ALL USER
+    @Get()
+    async findAll(): Promise<User[]>{
+        return await this.userService.findAll();
+    }
+    // GET ONE USER
+    @Get(':id')
+    async findOne(@Param('id') id: number): Promise<User>{
+        const user = await this.userService.findOne(id)
+
+        if (!user) {
+            throw new Error(`User with ID ${id} not found...`)
+        }
+        return user
+    }
+
+    // CREATE USER
+    @Post()
+    async create(@Body('user') user: User): Promise<User>{
+ return await this.userService.create(user); 
+    }
+
+    // UPDATE USER
+    @Put('id')
+    async update(@Param('id') id: number, @Body() user: User): Promise<User>{
+return await this.userService.update(id, user)
+    }
+
+    // DELETE USER
+    @Delete('id')
+    async delete(@Param('id') id: number): Promise<void>{
+    return await this.userService.delete(id)
+    }
 }

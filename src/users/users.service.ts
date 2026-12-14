@@ -51,6 +51,11 @@ const user = await this.usersRepository.findOne({where: {id}});
 
     // DELETE A USER
     async delete(id: number): Promise<void>{
+
+        const user = this.findOne(id)
+        if (!user) {
+            throw new NotFoundException (`User With ID ${id} Not Found.`)
+        }
         await this.usersRepository.delete(id)
 
          throw new NotFoundException (`User with ID ${id} is delete.`)

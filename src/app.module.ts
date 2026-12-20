@@ -5,6 +5,7 @@ import { UsersModule } from './users/users.module.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule } from '@nestjs/config';
 import { AuthModule } from './auth/auth.module.js';
+import { VerificationModule } from './verification/verification.module.js';
 import { AuthModule } from './auth/auth.module.js';
 
 @Module({
@@ -22,7 +23,8 @@ import { AuthModule } from './auth/auth.module.js';
       autoLoadEntities: true,
       synchronize: true,
     }),
-    AuthModule
+    AuthModule,
+    VerificationModule
   ],
   controllers: [AppController],
   providers: [AppService],

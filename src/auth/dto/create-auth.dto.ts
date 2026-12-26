@@ -16,7 +16,7 @@ export class CreateAuthDto {
     email: string;
 
     @IsEnum(UserRole)
-    role: string
+    role: UserRole
 
     @IsNotEmpty({message: ''})
     @IsBoolean({})
